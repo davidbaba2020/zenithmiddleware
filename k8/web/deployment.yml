@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: zenithmiddleware-deployment
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: zenithmiddleware
+  template:
+    metadata:
+      labels:
+        app: zenithmiddleware
+    spec:
+      containers:
+        - name: zenithmiddleware-container
+          image: 488532600686.dkr.ecr.us-east-2.amazonaws.com/zenithmiddleware:latest
+          imagePullPolicy: "Always"
+          env:
+            - name: SPRING_PROFILES_ACTIVE
+              value: "production"
+          ports:
+            - name: http
+              containerPort: 8080
+          resources:
+            requests:
+              memory: "1000Mi"
+              cpu: "100m"
+            limits:
+              memory: "1000Mi"
+              cpu: "100m"
+      imagePullSecrets:
+        - name: ocirsecret
